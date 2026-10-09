@@ -1,0 +1,13 @@
+{
+  "title": "Credit Karma",
+  "role": "Software Engineer",
+  "date": "2023 – present",
+  "dateISO": "2026-10-01",
+  "summary": "Primary engineer on Falcon, the internal platform for deploying and releasing services: Go backend, React frontend, GitOps, workflow engine and reliability tooling.",
+  "tags": [
+    "Go",
+    "Kubernetes",
+    "GCP",
+    "TypeScript"
+  ]
+}

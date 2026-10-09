@@ -1,105 +1,56 @@
+import Link from "next/link";
+import { getCompanies } from "@/lib/work";
+
 export default function Work() {
+  const companies = getCompanies();
+
   return (
-    <article className="max-w-2xl">
-      <p
-        className="text-accent"
-        style={{
-          fontFamily: "var(--font-ibm-plex-mono), monospace",
-          fontSize: "10.5px",
-          fontWeight: 500,
-          letterSpacing: "0.12em",
-          textTransform: "uppercase",
-        }}
-      >
-        Platform Engineering
+    <article className="max-w-3xl pb-8">
+      <p className="uppercase">Software Engineering</p>
+      <h1 className="mt-2">Work</h1>
+      <p className="mt-5 max-w-2xl text-[17px] leading-[1.7] text-ink">
+        Where I&apos;ve worked and what I built there.
       </p>
-      <h1
-        className="mt-2 text-ink"
-        style={{
-          fontFamily: "var(--font-fraunces), Georgia, serif",
-          fontSize: "1.875rem",
-          fontWeight: 600,
-          letterSpacing: "-0.025em",
-          lineHeight: 1.15,
-        }}
-      >
-        My Work
-      </h1>
 
-      <div className="mt-8 space-y-6 text-ink-muted leading-relaxed">
-        <p>
-          {"Falcon is Credit Karma's internal platform for deploying and releasing services. Kubernetes deployments flow through it — progressive rollouts, database migrations, multi-region deployments, and the software catalog that engineers rely on to understand what's running where. I've been the primary engineer on it for over three years."}
-        </p>
-
-        <p>
-          {"What that means in practice: I own the Go backend, the React frontend, the GitOps infrastructure, the workflow engine teams use to provision environments, and the reliability tooling for setting up progressive delivery analysis. When something new needs to be in Falcon — a new deploy target, a new safety guarantee, a new automation — I build it."}
-        </p>
-
-        <h2
-          className="text-ink pt-2"
-          style={{
-            fontFamily: "var(--font-fraunces), Georgia, serif",
-            fontSize: "1.125rem",
-            fontWeight: 500,
-          }}
-        >
-          {"What I've shipped"}
-        </h2>
-
-        <p>
-          {"The biggest recent project is Falcon Cloud — extending Falcon to deploy Cloud Run services with the same safety guarantees that Kubernetes services already have: progressive rollouts, audit trail, multi-datacenter support, and authenticated, signed instructions so the deployer only acts on messages it can trust. I built it largely on my own, across several repositories. Teams that previously had no safe deploy path for Cloud Run now have one."}
-        </p>
-
-        <p>
-          {"Before that, database migration tooling took years to close properly. It now gives every service team a safe, automated path for running schema changes as part of their deploy — with regional awareness and reconciliation that stops identity bindings drifting silently after the first write."}
-        </p>
-
-        <p>
-          {"The observability and events pipeline connects Falcon deploys to dashboards, chat notifications, and the software catalog. Without it, teams lose deploy history and the on-call engineer loses visibility during incidents."}
-        </p>
-
-        <h2
-          className="text-ink pt-2"
-          style={{
-            fontFamily: "var(--font-fraunces), Georgia, serif",
-            fontSize: "1.125rem",
-            fontWeight: 500,
-          }}
-        >
-          Tech
-        </h2>
-
-        <p>
-          {"Go is my primary language, four-plus years in production. TypeScript and Node for the Platform Console backend and React frontend. Python for CLI plugins. SQL for Postgres and Spanner."}
-        </p>
-
-        <p>
-          {"Infrastructure: Kubernetes (controllers, informers, CRDs, Helm, cert-manager, Argo Rollouts), GCP (Cloud Run, Pub/Sub, Spanner, KMS, IAM, Secret Manager), Terraform, CI pipelines, and Flux-style GitOps. Observability through New Relic — NRQL, custom events, alerts, tracing."}
-        </p>
-
-        <h2
-          className="text-ink pt-2"
-          style={{
-            fontFamily: "var(--font-fraunces), Georgia, serif",
-            fontSize: "1.125rem",
-            fontWeight: 500,
-          }}
-        >
-          {"How I work"}
-        </h2>
-
-        <p>
-          {"Every structural change goes behind a feature flag before it becomes the default. Database migrations, caching changes, secret management, signature verification — all of it started behind a toggle. The flag stays until the rollout is complete and the old path is dead."}
-        </p>
-
-        <p>
-          {"I use a personal canary service to validate platform changes before they reach services with real users. It's a trivial Node service that returns bird trivia, but it runs through every Falcon code path. If something breaks there, I find out before anyone else does."}
-        </p>
-
-        <p>
-          {"Most of my PR descriptions have a Summary, a Why, a Risk section, and a Testing section. Writing out the why forces you to notice when the why is weak."}
-        </p>
-      </div>
+      <ul className="mt-10 space-y-4">
+        {companies.map((c) => (
+          <li key={c.slug}>
+            <Link
+              href={`/work/${c.slug}`}
+              className="group block rounded border border-site-border bg-bg-elevated p-5 transition-colors hover:border-accent hover:bg-bg-hover"
+            >
+              <span className="font-mono text-[10.5px] text-ink-muted">
+                {c.role ? `${c.role} · ` : ""}
+                {c.date}
+              </span>
+              <span
+                className="mt-2 block text-ink"
+                style={{
+                  fontFamily: "var(--font-fraunces), Georgia, serif",
+                  fontSize: "1.25rem",
+                  fontWeight: 500,
+                  lineHeight: 1.25,
+                }}
+              >
+                {c.title}
+              </span>
+              <span className="mt-2 block text-[14px] leading-relaxed text-ink-body">
+                {c.summary}
+              </span>
+              <span className="mt-4 flex flex-wrap gap-1.5">
+                {c.tags.map((t) => (
+                  <span
+                    key={t}
+                    className="rounded border border-site-border px-1.5 py-0.5 font-mono text-[10px] text-ink-muted"
+                  >
+                    {t}
+                  </span>
+                ))}
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </article>
   );
 }

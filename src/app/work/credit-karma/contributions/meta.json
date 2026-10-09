@@ -1,0 +1,10 @@
+{
+  "title": "Cross-Team Contributions",
+  "date": "2023 – 2026",
+  "dateISO": "2026-05-10",
+  "summary": "Small changes outside my own area, each made because something was blocked.",
+  "tags": [
+    "CI",
+    "Terraform"
+  ]
+}

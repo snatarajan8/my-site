@@ -1,0 +1,11 @@
+{
+  "title": "Security: mTLS & KMS-signed Deploys",
+  "date": "Jan 2026 – May 2026",
+  "dateISO": "2026-05-16",
+  "summary": "Moved component trust from network position to cryptographic identity: signed deploy messages and mutual TLS.",
+  "tags": [
+    "Security",
+    "GCP",
+    "Go"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Platform Console",
+  "date": "Mar 2023 – May 2026",
+  "dateISO": "2026-05-18",
+  "summary": "An internal workflow engine that replaces ticket queues with a form and an automated multi-system run.",
+  "tags": [
+    "TypeScript",
+    "React",
+    "Postgres"
+  ]
+}

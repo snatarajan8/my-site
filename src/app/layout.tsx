@@ -28,7 +28,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: "Shyam Natarajan",
-  description: "Shyam Natarajan – Platform Engineer",
+  description: "Shyam Natarajan – Software Engineer",
 };
 
 export default function RootLayout({

@@ -1,0 +1,11 @@
+{
+  "title": "Reliability Tooling / dive CLI",
+  "date": "Sep 2024 – Feb 2025",
+  "dateISO": "2026-05-12",
+  "summary": "A CLI that sets canary thresholds from production data instead of guesswork.",
+  "tags": [
+    "Go",
+    "CLI",
+    "Reliability"
+  ]
+}

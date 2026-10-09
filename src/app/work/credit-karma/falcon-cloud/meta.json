@@ -1,0 +1,11 @@
+{
+  "title": "Falcon Cloud / Cloud Run",
+  "date": "Dec 2025 – present",
+  "dateISO": "2026-05-20",
+  "summary": "Extended Falcon from Kubernetes-only to Cloud Run, with progressive rollouts, audit trail and signed deploys.",
+  "tags": [
+    "Go",
+    "GCP",
+    "Security"
+  ]
+}

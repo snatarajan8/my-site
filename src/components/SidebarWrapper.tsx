@@ -1,8 +1,10 @@
 import fs from "fs";
 import path from "path";
 import Sidebar from "./Sidebar";
+import { getCompanies, getInitiatives } from "@/lib/work";
+import { SHOW_WORK } from "@/config";
 
-function getNavItems(section: "blog" | "projects" | "work") {
+function getNavItems(section: "blog" | "projects") {
   const dir = path.join(process.cwd(), "src/app", section);
   return fs
     .readdirSync(dir)
@@ -17,9 +19,20 @@ function getNavItems(section: "blog" | "projects" | "work") {
     .map(({ label, href }) => ({ label, href }));
 }
 
+function getWorkNavItems() {
+  return getCompanies().map((c) => ({
+    label: c.title,
+    href: `/work/${c.slug}`,
+    children: getInitiatives(c.slug).map((i) => ({
+      label: i.title,
+      href: `/work/${c.slug}/${i.slug}`,
+    })),
+  }));
+}
+
 export default function SidebarWrapper() {
   const blogItems = getNavItems("blog");
   const projectItems = getNavItems("projects");
-  const workItems = getNavItems("work");
-  return <Sidebar blogItems={blogItems} projectItems={projectItems} workItems={workItems} />;
+  const workItems = SHOW_WORK ? getWorkNavItems() : [];
+  return <Sidebar blogItems={blogItems} projectItems={projectItems} workItems={workItems} showWork={SHOW_WORK} />;
 }

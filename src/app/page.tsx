@@ -13,7 +13,7 @@ export default function Home() {
           textTransform: "uppercase",
         }}
       >
-        Platform Engineer
+        Software Engineer
       </p>
 
       <h1

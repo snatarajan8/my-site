@@ -1,0 +1,11 @@
+{
+  "title": "Multi-Region & UK Expansion",
+  "date": "Feb 2023 – May 2026",
+  "dateISO": "2026-05-13",
+  "summary": "Treating the second region as part of the design, not a follow-up.",
+  "tags": [
+    "GCP",
+    "Kubernetes",
+    "Terraform"
+  ]
+}

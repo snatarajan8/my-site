@@ -1,0 +1,11 @@
+{
+  "title": "Observability & Events Pipeline",
+  "date": "May 2023 – May 2026",
+  "dateISO": "2026-05-14",
+  "summary": "The connective tissue between a deploy and the dashboards, chat, catalog and on-call that depend on it.",
+  "tags": [
+    "Go",
+    "Pub/Sub",
+    "New Relic"
+  ]
+}

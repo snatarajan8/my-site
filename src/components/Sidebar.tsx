@@ -5,23 +5,49 @@ import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { FaChevronDown, FaChevronRight, FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa";
 
-type NavItem = { label: string; href: string };
+type NavItem = { label: string; href: string; children?: NavItem[] };
+
+function NavLink({ item, pathname, depth }: { item: NavItem; pathname: string; depth: number }) {
+  const active = pathname === item.href;
+  const open = !!item.children?.length && pathname.startsWith(item.href);
+  const pad = depth === 0 ? "pl-[34px]" : "pl-[50px]";
+  return (
+    <>
+      <Link
+        href={item.href}
+        className={`block py-[5px] pr-4 text-[12px] transition-colors duration-150 border-l-2 ${pad} ${
+          active
+            ? "border-l-accent text-ink font-medium bg-bg-hover"
+            : "border-l-transparent text-ink-muted hover:text-ink hover:bg-bg-hover"
+        }`}
+      >
+        {item.label}
+      </Link>
+      {open &&
+        item.children!.map((c) => (
+          <NavLink key={c.href} item={c} pathname={pathname} depth={depth + 1} />
+        ))}
+    </>
+  );
+}
 
 export default function Sidebar({
   blogItems,
   projectItems,
   workItems,
+  showWork = true,
 }: {
   blogItems: NavItem[];
   projectItems: NavItem[];
   workItems: NavItem[];
+  showWork?: boolean;
 }) {
   const nav = [
-    { id: "about", label: "About", href: "/about", items: [] as NavItem[] },
-    { id: "work", label: "Work", href: "/work", items: workItems },
-    { id: "blog", label: "Blog", href: "/blog", items: blogItems },
     { id: "projects", label: "Projects", href: "/projects", items: projectItems },
-  ];
+    { id: "about", label: "About", href: "/about", items: [] as NavItem[] },
+    { id: "blog", label: "Blog", href: "/blog", items: blogItems },
+    { id: "work", label: "Work", href: "/work", items: workItems },
+  ].filter((section) => section.id !== "work" || showWork);
   const pathname = usePathname();
   const router = useRouter();
 
@@ -57,7 +83,7 @@ export default function Sidebar({
             letterSpacing: "0.05em",
           }}
         >
-          platform engineer
+          software engineer
         </p>
       </div>
 
@@ -119,26 +145,9 @@ export default function Sidebar({
 
               {hasItems && isExpanded && (
                 <div>
-                  {section.items.map((item) => {
-                    const itemActive = pathname === item.href;
-                    return (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        className={`
-                          block py-[5px] text-[12px]
-                          transition-colors duration-150
-                          border-l-2
-                          ${itemActive
-                            ? "border-l-accent text-ink font-medium bg-bg-hover pl-[34px] pr-4"
-                            : "border-l-transparent text-ink-dim hover:text-ink-muted hover:bg-bg-hover pl-[34px] pr-4"
-                          }
-                        `}
-                      >
-                        {item.label}
-                      </Link>
-                    );
-                  })}
+                  {section.items.map((item) => (
+                    <NavLink key={item.href} item={item} pathname={pathname} depth={0} />
+                  ))}
                 </div>
               )}
             </div>

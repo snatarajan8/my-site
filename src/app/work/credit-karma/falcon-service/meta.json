@@ -1,0 +1,11 @@
+{
+  "title": "Falcon Service (Go Backend)",
+  "date": "Feb 2023 – May 2026",
+  "dateISO": "2026-05-19",
+  "summary": "The Go backend behind every deploy. Rebuilt its caching, added a structured audit trail, and extended it to a second runtime.",
+  "tags": [
+    "Go",
+    "Kubernetes",
+    "Architecture"
+  ]
+}

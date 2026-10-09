@@ -1,0 +1,10 @@
+{
+  "title": "Side Projects & Personal Tooling",
+  "date": "2023 – present",
+  "dateISO": "2026-05-09",
+  "summary": "Small projects with a real job: validating platform changes safely and examining my own work.",
+  "tags": [
+    "Node.js",
+    "Canary"
+  ]
+}
