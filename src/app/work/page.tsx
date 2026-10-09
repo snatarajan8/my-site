@@ -28,7 +28,7 @@ export default function Work() {
 
       <div className="mt-8 space-y-6 text-ink-muted leading-relaxed">
         <p>
-          {"Falcon is Credit Karma's internal platform for deploying and releasing services. Every Kubernetes deployment at CK flows through it — progressive rollouts via Argo, database migrations, multi-region deployments across US and UK, and the software catalog that engineers rely on to understand what's running where. I've been the primary engineer on it for over three years."}
+          {"Falcon is Credit Karma's internal platform for deploying and releasing services. Kubernetes deployments flow through it — progressive rollouts, database migrations, multi-region deployments, and the software catalog that engineers rely on to understand what's running where. I've been the primary engineer on it for over three years."}
         </p>
 
         <p>
@@ -47,15 +47,15 @@ export default function Work() {
         </h2>
 
         <p>
-          {"The biggest recent project is Falcon Cloud — extending Falcon to deploy Cloud Run services with the same safety guarantees that Kubernetes services already have: progressive rollouts, audit trail, dual-datacenter support, mTLS verification between components, and KMS-signed messages so the deployer only acts on authenticated instructions. I built it alone across about ten repos. Teams that previously had no safe deploy path for Cloud Run now have one."}
+          {"The biggest recent project is Falcon Cloud — extending Falcon to deploy Cloud Run services with the same safety guarantees that Kubernetes services already have: progressive rollouts, audit trail, multi-datacenter support, and authenticated, signed instructions so the deployer only acts on messages it can trust. I built it largely on my own, across several repositories. Teams that previously had no safe deploy path for Cloud Run now have one."}
         </p>
 
         <p>
-          {"Before that, the Spanner DB migration story took three years to close properly. The tooling now gives every service team a safe, automated path for running schema changes as part of their deploy — with regional awareness so UK services use the right credentials, and level-triggered KSA reconciliation so identity bindings don't drift silently after the first write."}
+          {"Before that, database migration tooling took years to close properly. It now gives every service team a safe, automated path for running schema changes as part of their deploy — with regional awareness and reconciliation that stops identity bindings drifting silently after the first write."}
         </p>
 
         <p>
-          {"The observability and events pipeline connects Falcon deploys to New Relic dashboards, Slack notifications, and the Platform Console catalog. Without it, teams lose deploy history and the on-call engineer loses visibility during incidents."}
+          {"The observability and events pipeline connects Falcon deploys to dashboards, chat notifications, and the software catalog. Without it, teams lose deploy history and the on-call engineer loses visibility during incidents."}
         </p>
 
         <h2
@@ -70,11 +70,11 @@ export default function Work() {
         </h2>
 
         <p>
-          {"Go is my primary language, four-plus years in production. TypeScript and Node for the Platform Console backend and React frontend. Python for the dive cktool plugin. SQL for Postgres and Spanner."}
+          {"Go is my primary language, four-plus years in production. TypeScript and Node for the Platform Console backend and React frontend. Python for CLI plugins. SQL for Postgres and Spanner."}
         </p>
 
         <p>
-          {"Infrastructure: Kubernetes (controllers, informers, CRDs, Helm, cert-manager, Argo Rollouts), GCP (Cloud Run, Pub/Sub, Eventarc, Spanner, KMS, IAM, Secret Manager, binary auth), Terraform across several repos, CircleCI, FluxCD-style GitOps. Observability mostly through New Relic — NRQL, custom events, alerts, tracing segments."}
+          {"Infrastructure: Kubernetes (controllers, informers, CRDs, Helm, cert-manager, Argo Rollouts), GCP (Cloud Run, Pub/Sub, Spanner, KMS, IAM, Secret Manager), Terraform, CI pipelines, and Flux-style GitOps. Observability through New Relic — NRQL, custom events, alerts, tracing."}
         </p>
 
         <h2
@@ -89,11 +89,11 @@ export default function Work() {
         </h2>
 
         <p>
-          {"Every structural change goes behind a feature flag before it becomes the default. Spanner migrations, the Redis cache replacement, informers, GSM secrets, KMS verification — all of it started behind a toggle. The flag stays until the rollout is complete and the old path is dead."}
+          {"Every structural change goes behind a feature flag before it becomes the default. Database migrations, caching changes, secret management, signature verification — all of it started behind a toggle. The flag stays until the rollout is complete and the old path is dead."}
         </p>
 
         <p>
-          {"I use a personal canary service called bird-facts to validate platform changes before they reach services with real users. It's a trivial Node service that returns bird trivia, but it runs through every Falcon code path. If something breaks on bird-facts, I find out before anyone else does."}
+          {"I use a personal canary service to validate platform changes before they reach services with real users. It's a trivial Node service that returns bird trivia, but it runs through every Falcon code path. If something breaks there, I find out before anyone else does."}
         </p>
 
         <p>

@@ -11,19 +11,19 @@ export default function DbMigrations() {
 
       <div className="mt-8 space-y-5 text-zinc-600 leading-relaxed">
         <p>
-          {"Running database migrations safely inside a deploy pipeline is harder than it looks. The migration job needs regional awareness so UK services connect to the right databases, correct workload identity bindings so the job runs with the right GCP service account, and credentials pulled from Secret Manager rather than hardcoded values. If any of this drifts between releases, the migration fails or runs with the wrong identity — quietly, in production."}
+          {"Running database migrations safely inside a deploy pipeline is harder than it looks. The migration job needs regional awareness so each region connects to the right databases, correct workload identity so it runs with the right service account, and credentials pulled from a secret manager rather than hardcoded values. If any of this drifts between releases, the migration fails or runs with the wrong identity — quietly, in production."}
         </p>
 
         <p>
-          {"Falcon's DB migration arm handles MySQL and Spanner across US and UK environments. It manages the Helm chart that renders the migration Job, the wiring inside Falcon Service, and the GitOps configuration. I've owned all three layers. Teams using Falcon for schema changes get regional awareness, secret-manager credential lookup, and workload identity management without having to wire any of it themselves."}
+          {"Falcon's DB migration support handles MySQL and Spanner across regions. It covers the chart that renders the migration job, the wiring inside the backend, and the GitOps configuration, and I've owned all three layers. Teams get regional awareness, secret lookup, and identity management without having to wire any of it themselves."}
         </p>
 
         <p>
-          {"Spanner support was the hardest part to land. I opened the feature behind a toggle in late 2023, adapted the chart, and then spent months debugging UK-specific issues — UK GCP projects use 'ukprod' as a project prefix, not 'ckprod,' a distinction that only surfaces in production and required four sequential PRs to fully close as each edge case revealed the next."}
+          {"Spanner support was the hardest part to land. I introduced it behind a feature flag, adapted the chart, and then spent months working through region-specific edge cases that only surfaced in production, where each fix revealed the next."}
         </p>
 
         <p>
-          {"The most important structural fix replaced a write-once identity gate with a level-triggered reconciliation loop. The old design checked whether a Kubernetes service account annotation existed and skipped writing it if it did — which meant annotations could drift silently after the first write. The new design re-applies the annotation on every release, regardless of prior state. It re-owns the configuration every time rather than assuming it's still correct."}
+          {"The most important structural fix replaced a write-once identity check with a level-triggered reconciliation loop. The old design skipped writing a service account annotation if one already existed, so it could drift silently after the first write. The new design re-applies it on every release regardless of prior state — it re-owns the configuration every time rather than assuming it is still correct."}
         </p>
       </div>
     </article>

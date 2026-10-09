@@ -11,19 +11,19 @@ export default function Contributions() {
 
       <div className="mt-8 space-y-5 text-zinc-600 leading-relaxed">
         <p>
-          {"A handful of contributions in repos owned by other teams. None are large changes, but each one had a concrete reason behind it."}
+          {"A handful of contributions in areas owned by other teams. None are large changes, but each one had a concrete reason behind it."}
         </p>
 
         <p>
-          {"Fixed a broken CircleCI build in a shared Python tooling repo after an Artifactory cutover. The owning team was slow to respond and the break was blocking other people. One-line fix, unblocked immediately."}
+          {"Fixed a broken build in a shared tooling repo after an infrastructure cutover. The owning team was busy and the break was blocking other people. A one-line fix, unblocked immediately."}
         </p>
 
         <p>
-          {"Applied the dive reliability tooling to another team's production Argo Rollouts spec — the first real-world demonstration of what auto-generated progressive delivery analysis looks like on production config, rather than just in documentation. The intention was to show teams what the tooling actually produces, not just describe it."}
+          {"Applied the reliability tooling to another team's production rollout configuration — the first real-world demonstration of what auto-generated progressive delivery analysis looks like on production config, rather than just in documentation."}
         </p>
 
         <p>
-          {"Enabled Cloud Run APIs in the Falcon prod GCP project via a one-line Terraform change. A small diff with disproportionate impact — without it, none of the Falcon Cloud product line could run in production."}
+          {"Enabled the cloud APIs the Cloud Run work depended on with a one-line infrastructure change. A small diff with disproportionate impact — without it, none of that work could have run in production."}
         </p>
       </div>
     </article>
