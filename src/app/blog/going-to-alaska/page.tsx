@@ -25,7 +25,7 @@ export default function GoingToAlaska() {
         March 3, 2026
       </p>
 
-      <div className="mt-8 space-y-5 text-zinc-600 leading-relaxed">
+      <div className="mt-8 space-y-5 text-ink-muted leading-relaxed">
         <p>
           Alaska runs on a simple premise: go big or go home. The state is twice the
           size of Texas, holds 17 of the 20 highest peaks in North America, and has

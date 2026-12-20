@@ -77,34 +77,3 @@ article p.uppercase {
   font-weight: 500;
 }
 
-/* ── Dark-theme overrides for existing Tailwind classes ─ */
-/* These are unlayered and win over @layer utilities      */
-
-.bg-zinc-100 { background: #131316; }
-.bg-zinc-50  { background: #0c0c0e; }
-.bg-zinc-900 { background: #0c0c0e; }
-.bg-zinc-800 { background: #1c1c20; }
-
-.text-zinc-800 { color: #f0ede8; }
-.text-zinc-700 { color: #d0cdc8; }
-.text-zinc-600 { color: #807c74; }
-.text-zinc-500 { color: #6b6860; }
-.text-zinc-400 { color: #807c74; }
-.text-zinc-100 { color: #f0ede8; }
-
-.border-zinc-200 { border-color: #222226; }
-.border-zinc-800 { border-color: #222226; }
-
-.shadow-sm { box-shadow: 0 1px 3px rgba(0,0,0,0.5); }
-
-/* Sidebar hover state */
-.hover\:bg-zinc-800:hover { background: #1c1c20; }
-.hover\:text-zinc-900:hover { color: #f0ede8; }
-.hover\:text-zinc-600:hover { color: #d0cdc8; }
-.hover\:text-pink-500:hover { color: #ec4899; }
-.hover\:text-blue-600:hover { color: #60a5fa; }
-
-/* Yellow badge */
-.bg-yellow-50  { background: rgba(233,168,74,0.08); }
-.border-yellow-300 { border-color: rgba(233,168,74,0.35); }
-.text-yellow-700 { color: #e9a84a; }

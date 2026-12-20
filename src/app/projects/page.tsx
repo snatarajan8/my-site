@@ -1,25 +1,8 @@
-import fs from "fs";
-import path from "path";
 import Link from "next/link";
-
-type Meta = { title: string; date: string; dateISO: string };
-
-function getProjects() {
-  const dir = path.join(process.cwd(), "src/app/projects");
-  return fs
-    .readdirSync(dir)
-    .filter((f) => fs.statSync(path.join(dir, f)).isDirectory())
-    .flatMap((slug) => {
-      const metaPath = path.join(dir, slug, "meta.json");
-      if (!fs.existsSync(metaPath)) return [];
-      const meta: Meta = JSON.parse(fs.readFileSync(metaPath, "utf-8"));
-      return [{ slug, ...meta }];
-    })
-    .sort((a, b) => b.dateISO.localeCompare(a.dateISO));
-}
+import { getEntries } from "@/lib/content";
 
 export default function Projects() {
-  const projects = getProjects();
+  const projects = getEntries("projects");
 
   return (
     <div className="max-w-2xl">

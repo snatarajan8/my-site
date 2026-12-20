@@ -1,15 +1,15 @@
 export default function LudumDare33() {
   return (
     <article className="max-w-2xl">
-      <p className="text-xs font-medium uppercase tracking-wider text-zinc-400">
+      <p className="text-xs font-medium uppercase tracking-wider text-accent">
         Project
       </p>
-      <h1 className="mt-2 text-2xl font-bold text-zinc-800">
+      <h1 className="mt-2 text-2xl font-bold text-ink">
         LudumDare 33: You Are The Monster
       </h1>
-      <p className="mt-1 text-sm text-zinc-400">August 2015</p>
+      <p className="mt-1 text-sm text-ink-muted">August 2015</p>
 
-      <div className="mt-8 space-y-5 text-zinc-600 leading-relaxed">
+      <div className="mt-8 space-y-5 text-ink-muted leading-relaxed">
         <p>
           Ludum Dare 33 ran August 21&ndash;24, 2015 with the theme &ldquo;You Are The
           Monster.&rdquo; 2,725 games were submitted. Mine is a Java/JavaFX
@@ -47,7 +47,7 @@ export default function LudumDare33() {
             loading levels from generated files.
           </p>
           <p>
-            Levels are produced by a Python script (<code className="text-zinc-800">scripts/genlevels.py</code>),
+            Levels are produced by a Python script (<code className="text-ink">scripts/genlevels.py</code>),
             which makes iterating on layout fast. A Gradle build produces
             platform-specific executables for Windows, macOS, and Linux.
           </p>

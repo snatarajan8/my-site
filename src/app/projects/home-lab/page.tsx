@@ -1,15 +1,15 @@
 export default function HomeLab() {
   return (
     <article className="max-w-2xl">
-      <p className="text-xs font-medium uppercase tracking-wider text-zinc-400">
+      <p className="text-xs font-medium uppercase tracking-wider text-accent">
         Project
       </p>
-      <h1 className="mt-2 text-2xl font-bold text-zinc-800">
+      <h1 className="mt-2 text-2xl font-bold text-ink">
         Home Lab
       </h1>
-      <p className="mt-1 text-sm text-zinc-400">2026</p>
+      <p className="mt-1 text-sm text-ink-muted">2026</p>
 
-      <div className="mt-8 space-y-5 text-zinc-600 leading-relaxed">
+      <div className="mt-8 space-y-5 text-ink-muted leading-relaxed">
         <p>
           A home lab built around a &ldquo;Hardened Docker&rdquo; model on a Ryzen Halo
           host. The goal is stable, performant services with real security
@@ -35,24 +35,24 @@ export default function HomeLab() {
           </p>
           <ul className="list-disc list-inside space-y-2 ml-4">
             <li>
-              <span className="text-zinc-800">Non-root user identities</span> &mdash;
+              <span className="text-ink">Non-root user identities</span> &mdash;
               every service runs as a dedicated low-privilege UID
             </li>
             <li>
-              <span className="text-zinc-800">Capability stripping</span> &mdash;
-              <code className="text-zinc-800">cap_drop: [ALL]</code>, then only
+              <span className="text-ink">Capability stripping</span> &mdash;
+              <code className="text-ink">cap_drop: [ALL]</code>, then only
               adding back what each service actually needs
             </li>
             <li>
-              <span className="text-zinc-800">Read-only mounts</span> &mdash;
-              config files and static assets mounted with <code className="text-zinc-800">:ro</code>
+              <span className="text-ink">Read-only mounts</span> &mdash;
+              config files and static assets mounted with <code className="text-ink">:ro</code>
             </li>
             <li>
-              <span className="text-zinc-800">Network segmentation</span> &mdash;
+              <span className="text-ink">Network segmentation</span> &mdash;
               isolated Docker networks per functional tier
             </li>
             <li>
-              <span className="text-zinc-800">Resource limits</span> &mdash;
+              <span className="text-ink">Resource limits</span> &mdash;
               CPU and RAM caps so no single container can starve the host
             </li>
           </ul>
@@ -71,18 +71,18 @@ export default function HomeLab() {
             href="https://snapshots.raintank.io/dashboard/snapshot/ypXUNfZ4LTFvTOpMacsQn3usYegAjDis?from=2026-08-30T02:04:09.104Z&to=2026-08-30T03:04:09.104Z&timezone=browser"
             target="_blank"
             rel="noopener noreferrer"
-            className="block mt-4 p-4 rounded-lg border border-zinc-200 bg-zinc-50 hover:bg-zinc-800 transition-colors duration-150 group"
+            className="block mt-4 p-4 rounded-lg border border-site-border bg-bg hover:bg-bg-hover transition-colors duration-150 group"
           >
-            <p className="text-zinc-800 font-medium text-sm group-hover:text-zinc-100 transition-colors duration-150">
+            <p className="text-ink font-medium text-sm">
               Grafana Dashboard Snapshot
             </p>
-            <p className="text-zinc-400 text-xs mt-1 group-hover:text-zinc-500 transition-colors duration-150">
+            <p className="text-ink-muted text-xs mt-1 group-hover:text-ink transition-colors duration-150">
               System overview &mdash; CPU, memory, disk, temperature, container metrics
             </p>
           </a>
           <p>
             Nginx Proxy Manager handles SSL termination and local DNS, giving
-            every service a clean <code className="text-zinc-800">.home</code> URL
+            every service a clean <code className="text-ink">.home</code> URL
             with automatic Let&apos;s Encrypt certificates. Pi-hole runs
             network-wide ad blocking and DNS.
           </p>

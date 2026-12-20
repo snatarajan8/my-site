@@ -1,10 +1,13 @@
 #!/bin/bash
 set -e
 
-REPO="/home/shyam/Shyam/Work/my-site"
+# Resolve the repo root from this script's own location, so it works on any machine.
+REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
-# Ensure brew-installed tools (vercel, etc.) are on PATH
-eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"
+# Ensure brew-installed tools (vercel, etc.) are on PATH, when brew exists
+if [ -x /home/linuxbrew/.linuxbrew/bin/brew ]; then
+  eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"
+fi
 
 cd "$REPO"
 

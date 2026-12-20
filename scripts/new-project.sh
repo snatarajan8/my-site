@@ -8,7 +8,8 @@ if [ -z "$TITLE" ]; then
   exit 1
 fi
 
-REPO="/home/shyam/Shyam/Work/my-site"
+# Resolve the repo root from this script's own location, so it works on any machine.
+REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 SLUG=$(echo "$TITLE" | tr '[:upper:]' '[:lower:]' | tr ' ' '-')
 COMPONENT=$(echo "$TITLE" | sed 's/[^a-zA-Z0-9 ]//g' | awk '{for(i=1;i<=NF;i++) $i=toupper(substr($i,1,1)) substr($i,2); print}' | tr -d ' ')
